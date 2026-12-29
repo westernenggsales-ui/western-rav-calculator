@@ -12,7 +12,7 @@ const RAV_MODELS = [
 ];
 
 // Replace with company WhatsApp number, country code included, digits only.
-const WHATSAPP_NUMBER = "91XXXXXXXXXX";
+const WHATSAPP_NUMBER = "918861150863";
 
 const form = document.getElementById("rav-form");
 const result = document.getElementById("result");
