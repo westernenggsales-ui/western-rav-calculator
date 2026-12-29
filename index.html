@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Western Engineering Rotary Airlock Valve capacity calculator and preliminary RAV size selector.">
+  <title>RAV Capacity Calculator | Western Engineering</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Western Engineering home"><span class="brand-mark">WE</span><span>WESTERN <b>ENGINEERING</b></span></a>
+    <nav aria-label="Main navigation"><a href="#products">Our RAVs</a><a href="#calculator">Calculator</a><a href="#reference">Capacity chart</a><a class="nav-cta" href="#contact">Enquire</a></nav>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">ROTARY AIRLOCK VALVE · PRELIMINARY SELECTION TOOL</p>
+        <h1>Choose the right RAV for your <span>material handling</span> requirement.</h1>
+        <p class="hero-lead">Find a suitable RAV from your required capacity, or estimate the output of a RAV model you already have in mind.</p>
+        <a class="primary-button" href="#calculator">Explore RAV calculator <span aria-hidden="true">→</span></a>
+        <p class="hero-note">Engineering selection support by Western Engineering.</p>
+      </div>
+      <div class="hero-photo"><img src="assets/standard-rav.webp" alt="Western Engineering rotary airlock valve with geared motor"><span class="photo-tag">ROTARY AIRLOCK VALVE</span></div>
+    </section>
+
+    <section class="product-section section-wrap" id="products">
+      <div class="section-heading"><p class="eyebrow">OUR EQUIPMENT</p><h2>Rotary airlock valve solutions</h2><p>Product photographs supplied by Western Engineering.</p></div>
+      <div class="product-grid">
+        <article class="product-card"><img src="assets/standard-rav.webp" alt="Rotary airlock valve"><div class="product-card-copy"><h3>Rotary Airlock Valve</h3><p>Rotary airlock valve assembly with geared drive.</p></div></article>
+        <article class="product-card"><img src="assets/quick-clean-rav.webp" alt="Quick clean rotary airlock valve with removable rotor"><div class="product-card-copy"><h3>Quick Clean Rotary Airlock Valve</h3><p>Quick-clean arrangement with removable rotor assembly.</p></div></article>
+      </div>
+    </section>
+
+    <section class="calculator-section" id="calculator">
+      <div class="section-wrap calculator-wrap">
+        <div class="section-heading"><p class="eyebrow">RAV SELECTION TOOL</p><h2>RAV capacity calculator</h2><p>Choose the calculation method that matches what you already know.</p></div>
+        <div class="mode-tabs" role="tablist" aria-label="Calculator mode">
+          <button class="mode-tab active" id="capacity-tab" type="button" role="tab" aria-selected="true" aria-controls="capacity-mode" data-mode="capacity"><span>01</span><b>Find my RAV size</b><small>I know my required capacity</small></button>
+          <button class="mode-tab" id="model-tab" type="button" role="tab" aria-selected="false" aria-controls="model-mode" data-mode="model"><span>02</span><b>Calculate my RAV output</b><small>I know my RAV model</small></button>
+        </div>
+
+        <div class="calculator-layout">
+          <form id="rav-form" class="calculator-form">
+            <section id="capacity-mode" class="mode-panel" role="tabpanel" aria-labelledby="capacity-tab">
+              <div class="mode-intro"><h3>Find a suitable RAV model</h3><p>Enter your required material throughput. The calculator recommends the smallest listed model that meets it.</p></div>
+              <label for="requiredCapacity">Required capacity <span>(kg/hr)</span></label>
+              <input id="requiredCapacity" type="number" min="0.01" step="any" placeholder="e.g. 5000" required>
+            </section>
+
+            <section id="model-mode" class="mode-panel" role="tabpanel" aria-labelledby="model-tab" hidden>
+              <div class="mode-intro"><h3>Calculate output for a selected RAV</h3><p>Select a model to estimate its output under your entered operating conditions.</p></div>
+              <label for="ravModel">Select RAV model</label>
+              <select id="ravModel">
+                <option value="100 NB">100 NB</option><option value="150 NB">150 NB</option><option value="200 NB" selected>200 NB</option><option value="250 NB">250 NB</option><option value="300 NB">300 NB</option><option value="350 NB">350 NB</option><option value="400 NB">400 NB</option><option value="500 NB">500 NB</option>
+              </select>
+            </section>
+
+            <label for="bulkDensity">Material bulk density <span>(kg/m³)</span></label>
+            <input id="bulkDensity" type="number" min="0.01" step="any" placeholder="e.g. 900" required>
+            <label for="rpm">Rotor speed <span>(RPM)</span></label>
+            <input id="rpm" type="number" min="0.01" step="any" value="22" required>
+            <small class="field-help">Enter the intended operating speed. This entered RPM is used for the estimate in either mode.</small>
+            <label for="efficiency">Pocket filling efficiency <span>(%)</span></label>
+            <input id="efficiency" type="number" min="1" max="100" step="any" value="60" required>
+            <small class="field-help">The reference displacement data is at 100% pocket filling. The selected efficiency is applied once in the calculation.</small>
+            <button class="primary-button calculate-button" type="submit" id="calculate-button">Find suitable RAV <span aria-hidden="true">→</span></button>
+            <button class="reset-button" type="reset">Clear inputs</button>
+          </form>
+          <section class="result-panel" id="result" aria-live="polite">
+            <div class="result-placeholder"><span class="result-icon">↗</span><h3>Your RAV result will appear here</h3><p>Enter your operating details and select Calculate.</p></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="reference-section section-wrap" id="reference">
+      <div class="section-heading"><p class="eyebrow">ENGINEERING REFERENCE</p><h2>Rotary airlock flow rate capacity chart</h2><p>Reference values supplied by Western Engineering at 100% pocket filling.</p></div>
+      <div class="table-scroll" role="region" aria-label="RAV capacity reference table" tabindex="0">
+        <table><thead><tr><th>Sl. No.</th><th>RAV size</th><th>Displacement<br>(m³/rev)</th><th>Reference RPM</th><th>Capacity at 100% pocket filling<br>(m³/hr)</th></tr></thead><tbody id="reference-body"></tbody></table>
+      </div>
+      <p class="table-note">The reference RPM and volumetric capacity shown here are the values supplied for each model. Calculator estimates use the customer's entered RPM and filling efficiency.</p>
+    </section>
+
+    <section class="contact-section" id="contact"><div class="section-wrap contact-inner"><div><p class="eyebrow">WESTERN ENGINEERING</p><h2>Need help selecting your RAV?</h2><p>Share your application details with our team for engineering review and quotation.</p></div><a class="secondary-button" id="whatsapp-link" href="#" target="_blank" rel="noopener">Enquire on WhatsApp</a></div></section>
+  </main>
+  <footer class="site-footer"><span>© <span id="year"></span> Western Engineering</span><span>Rotary Airlock Valve Selection Calculator</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
